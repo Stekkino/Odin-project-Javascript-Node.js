@@ -1,0 +1,189 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: #f4f6f8;
+  color: #1f2937;
+  padding: 2rem;
+}
+
+header {
+  max-width: 1000px;
+  margin: 0 auto 2rem auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.header-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 165px;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+#select-book-btn {
+  background-color: #374151;
+}
+
+/* Menu a tendina stile catalogo */
+.dropdown-wrapper {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  width: 520px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e5e7eb;
+  padding: 1rem;
+  z-index: 10;
+}
+
+.hidden {
+  display: none;
+}
+
+.dropdown-header,
+.dropdown-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 0.7fr 0.5fr;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.4rem;
+}
+
+.dropdown-header {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #6b7280;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dropdown-row {
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 0.9rem;
+}
+
+.dropdown-row:last-child {
+  border-bottom: none;
+}
+
+/* Facciata principale: card affiancate con immagine sopra */
+#library {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.book-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-info {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.card-info h3 {
+  font-size: 1.05rem;
+}
+
+.card-info p {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+/* Modale */
+dialog {
+  margin: auto;
+  padding: 1.8rem;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 400px;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+#book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#book-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 500;
+}
+
+#book-form input[type="text"],
+#book-form input[type="number"] {
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+#book-form .checkbox-label {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.dialog-actions button {
+  min-width: auto;
+}
+
+#cancel-btn {
+  background-color: #6b7280;
+}

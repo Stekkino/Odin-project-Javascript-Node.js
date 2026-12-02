@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagina della libreria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>La mia Libreria</h1>
+
+    <div class="header-buttons">
+      <!-- Contenitore per il bottone e il menu a tendina -->
+      <div class="dropdown-wrapper">
+        <button id="select-book-btn">Seleziona Libro ▾</button>
+
+        <!-- Menu a tendina nascosto di default -->
+        <div id="book-dropdown" class="dropdown-menu hidden">
+          <div class="dropdown-header">
+            <span>Titolo</span>
+            <span>Autore</span>
+            <span>Pagine</span>
+            <span>Letto</span>
+          </div>
+          <div id="dropdown-list"></div>
+        </div>
+      </div>
+
+      <button id="new-book-btn">+ Nuovo Libro</button>
+    </div>
+  </header>
+
+  <!-- Facciata principale con le card -->
+  <main id="library"></main>
+
+  <!-- Finestra modale per aggiungere un libro -->
+  <dialog id="book-dialog">
+    <form id="book-form">
+      <h2>Aggiungi un libro</h2>
+      <label>
+        Titolo
+        <input type="text" id="title" required>
+      </label>
+      <label>
+        Autore
+        <input type="text" id="author" required>
+      </label>
+      <label>
+        Conferma che sei uno scrittore (scrivi "scrittore")
+        <input type="text" id="writer-status" required>
+      </label>
+      <p id="writer-error" role="alert" hidden>Per aggiungere un libro, scrivi "scrittore".</p>
+      <label>
+        Pagine
+        <input type="number" id="pages" min="1" required>
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" id="read">
+        Già letto
+      </label>
+      <div class="dialog-actions">
+        <button type="button" id="cancel-btn">Annulla</button>
+        <button type="submit">Aggiungi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="SecondoFile.js"></script>
+</body>
+</html>
