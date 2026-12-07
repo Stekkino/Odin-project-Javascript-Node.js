@@ -81,7 +81,7 @@ function startGame(p1n, p2n){
         return board.every((cell) => cell != "");
     }
     //implements playing a move
-    function playRound(index) {
+    function playRound(index) { //varie casistiche: per la vincita, per il pareggio, per la mossa non valida, per il game over
         //game over
         if(gameOver) {
             return {status: "game-over"};
@@ -115,7 +115,7 @@ const DisplayController = (() => {
     const ip1 = document.getElementById("player1-name");
     const ip2 = document.getElementById("player2-name");
     const startbtn = document.getElementById("start-btn");
-    const gamegrid = document.querySelector(".game-grid"); //da qui
+    const gamegrid = document.querySelector(".game-grid");    //da qui
     const message = document.querySelector(".message-board");
     //rendering grid
     function renderGrid() {
