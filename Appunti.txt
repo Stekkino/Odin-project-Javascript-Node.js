@@ -1,0 +1,306 @@
+Node js
+Altri linguaggi lato server sono PHP,C#,Ruby,Python e Java
+Front End e Back End, Api: Insieme di regole e protocolli che permette a 2 software di comunicare tra loro, scambiarsi dati e usare funzioni senza dover conoscere il codice dell'altro, la richiesta viene usualmente fatta con formati JSON o XML
+Node porta javascript al di fuori del web cioè permette di eseguire codice javascript su una macchina come il computer locale o un server senza passare browser web.
+Quando scrivi codice essendo asincrono scrivi una raccolta di funzione che verranno chiamate in base a degli eventi specifici
+In Node si usano le callback: funzioni che vengono passate come argomento di un'altra funzione
+Si usano le funzioni anonime che sono funz senza nome, possono essere però chiamate
+Funzioni freccia: se c'è un solo argomento () possono essere omesse, 
+se le funzioni freccia sono sulla stessa riga si può togliere {}(restituisce l'espressione valutata senza il return) 
+const playThe = funky => {
+  return funky + " music";
+}
+
+const playThe = funky => funky + " music"; 
+const playThat = () => "funky music" qua () si mette perché non ci sono argomenti
+
+Moduli Node Un modulo Node è un blocco di codice riutilizzabile la cui esistenza non ha un impatto accidentale su altro codice.
+
+---Javascript---
+Per definire gli oggetti in JavaScript usiamo la sintassi degli oggetti 
+l'utilizzo di base di un oggetto JavaScript: memorizzare informazioni correlate tramite coppie chiave/valore
+const myObject = {
+  property: "Value!",
+  otherProperty: 77,
+  "obnoxious property": function() {
+    // do stuff!
+  },
+};
+per prendere informazioni
+// dot notation
+console.log(myObject.property); // "Value!"
+
+// bracket notation
+console.log(myObject["obnoxious property"]); // [Function]  -> principalmente per le stringhe
+
+In javascript come in c++ si fa
+// a method is just a function assigned to a property
+  applyDiscount: function(discountPercentage) {  <- come per i costruttore in c++
+    const multiplier = 1 - discountPercentage / 100;
+    this.priceUSD *= multiplier;
+  },
+  // shorthand way to add a method to an object literal
+  getSummary() {
+    return `${this.year} ${this.make} ${this.model} in ${this.color}, priced at $${this.priceUSD} (USD).`;
+  },
+
+Frase piuttosto semplice! Ogni oggetto in JavaScript ha un [[Prototype]]
+L' [[Prototype]]oggetto può avere proprietà e funzioni
+Il prototipo Player.prototype è una proprietà che appartiene solo a player (javascript lo scrive in automatico quando fai function player(){}, puoi definire proprietà e funzioni comuni a tutti gli oggetti su un oggetto centralizzato
+
+prototype	Sulla funzione costruttore (Player.prototype)	È il contenitore dove metti i metodi da condividere con tutti i futuri oggetti.
+
+[[Prototype]]  Sul singolo oggetto creato (player1)  È il collegamento interno (nascosto) che punta a Player.prototype.
+
+Object.getPrototypeOf(obj)	Funzione standard di JS	Serve a leggere il [[Prototype]] di un oggetto in modo sicuro.
+Object.getPrototypeOf(player1) === Player.prototype; player1 + derivato da prototype
+
+In JavaScript ogni oggetto ha un collegamento nascosto ([[Prototype]]) verso un "oggetto genitore" da cui prende in prestito metodi e proprietà condivise.
+
+Quando usi una proprietà che l'oggetto non possiede direttamente, JavaScript risale questa catena di collegamenti fino a trovarla (arrivando al massimo a Object.prototype), altrimenti si ferma a null e restituisce undefined.
+
+Questi sono i passaggi per far ereditare Player da Person così ora Player ha sia le sue prop e funzioni sia quelle di Person
+Object.getPrototypeOf(Player.prototype); // returns Object.prototype
+
+// Now make `Player` objects inherit from `Person`
+Object.setPrototypeOf(Player.prototype, Person.prototype); <- questo è importante
+Object.getPrototypeOf(Player.prototype); // returns Person.prototype
+
+
+Var locali e globali ecc...
+Si usano le var let e const, let per variabili che devono cambiare(tipo contatori) e const (quando magari non devi riassegnare il val
+di quella variabile)
+Normalmente in programmazione (come in C o C++), quando una funzione finisce di girare, tutte le sue variabili locali vengono distrutte e dimenticate dalla memoria.
+
+In JavaScript invece, se dentro quella funzione ce n'è un'altra che usa una di quelle variabili e viene restituita all'esterno, JavaScript tiene in vita quella variabile apposta per lei, così la funzione interna non la dimentica mai e può continuare a leggerla o modificarla anche molto tempo dopo.
+
+console.log({ name, age, color });
+Ora verrà registrato in { name: "Bob", age: 28, color: "red" }
+// equivalent of doing
+// const a = obj.a;
+// const b = obj.b;
+const { a, b } = obj;
+
+// equivalent of doing
+// const zerothEle = array[0];
+// const firstEle = array[1];
+const [zerothEle, firstEle] = array;
+
+
+Cos'è la Closure: È la "memoria" di una funzione interna che non dimentica le variabili della funzione esterna in cui è nata, anche dopo che quest'ultima ha finito di girare.
+
+Come crea una variabile privata: Se la funzione esterna dichiara una variabile (let reputation = 0) ma non la mette nel return, quella variabile resta protetta "dietro le quinte".
+
+Come funziona in pratica: Il valore cambia davvero in memoria, ma dall'esterno non puoi modificarlo direttamente (josh.reputation = 99 non fa nulla); puoi solo leggerlo o aggiornarlo tramite le funzioni restituite nell'oggetto.
+
+Codice completo commentato
+JavaScript
+function createUser(name) {
+  const discordName = "@" + name;
+
+  // Variabile PRIVATA: esiste solo qui dentro, non viene restituita nel return
+  let reputation = 0;
+
+  // Funzioni interne (hanno accesso a 'reputation' grazie alla closure)
+  const getReputation = () => reputation;
+  const giveReputation = () => { reputation++; };
+
+  // Restituiamo solo ciò che vogliamo rendere pubblico
+  return { name, discordName, getReputation, giveReputation };
+}
+
+// 1. Creiamo l'utente (reputation parte da 0 in memoria)
+const josh = createUser("josh");
+
+// 2. Modifichiamo la variabile privata usando la funzione pubblica
+josh.giveReputation(); // reputation diventa 1
+josh.giveReputation(); // reputation diventa 2
+
+// 3. Leggiamo i dati
+console.log(josh.discordName);     // "@josh"
+console.log(josh.getReputation()); // 2 (il valore aggiornato)
+console.log(josh.reputation);      // undefined (non accessibile direttamente!)
+
+
+IIFE (() => console.log("foo"))(); E' un esempio di come funziona
+const calculator = ( () => {
+  let lastResult; // Variabile PRIVATA (protetta dalla closure!)
+  
+  const add = (a, b) => { lastResult = a + b; return lastResult; };
+  const getLastResult = () => lastResult;
+
+  return { add, getLastResult }; // Restituisce l'oggetto
+} )(); // <-- QUESTE DUE PARENTESI FINALI LA ESEGUONO SUBITO!
+Racchiudi la funzione tra tonde ( ... ) così JavaScript la tratta come un blocco unico.
+Metti () subito alla fine per premerle il tasto "Start" all'istante.
+La funzione parte, crea la variabile privata lastResult, restituisce l'oggetto { add, getLastResult } dentro calculator, e poi la fabbrica sparisce per sempre.
+
+const calculator = (() => {
+  let lastResult;
+
+  const add = (a, b) => {
+    lastResult = a + b;
+    return lastResult;
+  };
+  const subtract = (a, b) => {
+    lastResult = a - b;
+    return lastResult;
+  };
+  const multiply = (a, b) => {
+    lastResult = a * b;
+    return lastResult;
+  };
+  const divide = (a, b) => {
+    lastResult = a / b;
+    return lastResult;
+  };
+  const getLastResult = () => lastResult;
+
+  return { add, subtract, multiply, divide, getLastResult };
+})();
+
+console.log(calculator.add(3, 5)); // 8
+console.log(calculator.subtract(6, 2)); // 4
+console.log(calculator.getLastResult()); // 4
+console.log(calculator.multiply(14, 5534)); // 77476
+
+Perché hai creato una scatola chiusa (modulo):
+Tutto ciò che resta fuori dal return (come lastResult) è privato: nessuno da fuori può scrivere calculator.lastResult = 999 per falsare i calcoli.
+Tutto ciò che metti dentro il return sono i pulsanti pubblici che esponi al resto del programma (add, subtract, getLastResult).
+
+Metodi get e set: get funziona uando il valore viene letto(senza valori passati), set quando viene assegnato(con un val passato)
+let user = {
+  name: "John",
+  surname: "Smith",
+
+  get fullName() {
+    return `${this.name} ${this.surname}`;
+  },
+
+  set fullName(value) {
+    [this.name, this.surname] = value.split(" ");
+  }
+};
+
+// set fullName is executed with the given value.
+user.fullName = "Alice Cooper";
+
+alert(user.name); // Alice
+alert(user.surname); // Cooper
+
+Un getter permette di definire una proprietà calcolata: all'esterno si legge come una normale proprietà (senza parentesi ()), ma internamente esegue una funzione che ne calcola il valore al momento.
+A cosa serve:
+Retrocompatibilità: Permette di sostituire una proprietà statica (age) con un dato più preciso (birthday) senza rompere il vecchio codice che continua a leggere user.age.
+Valori sempre aggiornati: Il risultato viene ricalcolato ad ogni lettura anziché restare fisso.
+
+JavaScript
+function User(name, birthday) {
+  this.name = name;
+  this.birthday = birthday;
+
+  // Definisce la proprietà calcolata "age"
+  Object.defineProperty(this, "age", {
+    get() {
+      let todayYear = new Date().getFullYear();
+      return todayYear - this.birthday.getFullYear();
+    }
+  });
+}
+
+let john = new User("John", new Date(1992, 6, 1));
+console.log(john.birthday); // 1992-07-01... (proprietà reale)
+console.log(john.age);      // Calcolata al volo tramite il getter (senza parentesi)
+
+
+Summary
+The basic class syntax looks like this:
+
+class MyClass {
+  prop = value; // property
+
+  constructor(...) { // constructor
+    // ...
+  }
+
+  method(...) {} // method
+
+  get something(...) {} // getter method
+  set something(...) {} // setter method
+
+  [Symbol.iterator]() {} // method with computed name (symbol here)
+  // ...
+}
+REGOLE BASE: MAI DICHIARARE VAR CON LET
+             IL NOME DEL COSTRUTTORE SI CHIAMA SEMPRE CONSTRUCTOR(..) E NON IL NOME DELLA CLASSE COME IN C++
+
+class Animale {
+  #energia = 100; // PRIVATO: leggibile solo dentro Animale
+
+  constructor(nome) {
+    this.nome = nome;
+  }
+
+  // STATICO: appartiene alla classe Animale, non al singolo cane
+  static info() {
+    return "Gli animali hanno bisogno di energia.";
+  }
+
+  dormi() {
+    this.#energia = 100;
+  }
+}
+
+// EXTENDS: Cane eredita tutto da Animale
+class Cane extends Animale {
+  constructor(nome, razza) {
+    super(nome); // Chiama il constructor di Animale (obbligatorio prima di this)
+    this.razza = razza;
+  }
+
+  abbaia() {
+    console.log(`${this.nome} (${this.razza}) dice: Bau!`);
+  }
+}
+
+const rex = new Cane("Rex", "Pastore");
+rex.abbaia();              // "Rex (Pastore) dice: Bau!" (ereditato e ampliato)
+console.log(Animale.info()); // Chiamata statica sulla classe
+// console.log(rex.#energia); // ERRORE: campo privato!
+Qua quando usiamo super per il nome è perchè così abbiamo la riga per dichiararlo(this.nome = nome)
+
+Piccolo reminder per me: la funzione freccia serve per scrivere le funzioni più corte e per mantenere il this di cosa è subito fuori 
+la nostra funzione freccia es: classe -> funzione freccia perciò mantiene il this della classe
+class Clock {
+  constructor() {
+    this.ora = "12:00";
+  }
+
+  start() {
+    // Qui fuori: this === clock
+
+    setInterval(() => {
+      // La freccia guarda fuori, vede che lì "this" è clock, e lo blocca.
+      // Anche se a chiamarla è il timer del browser, qui dentro: this === clock!
+      console.log(this.ora); // Stampa "12:00" correttamente
+    }, 1000);
+  }
+}
+Un IIFE (Immediately Invoked Function Expression, cioè "espressione di funzione invocata immediatamente") è una funzione JavaScript che viene eseguita nello stesso istante in cui viene definita, senza doverla chiamare dopo per nome.
+
+Come si scrive
+JavaScript
+(function() {
+  let messaggio = "Eseguito subito!";
+  console.log(messaggio);
+})(); // <-- Queste due parentesi finali la fanno partire immediatamente
+Funziona anche con le funzioni freccia:
+
+JavaScript
+(() => {
+  console.log("Parto subito anche io!");
+})();
+Perché servono le prime parentesi tonde (function() { ... })?
+Perché in JavaScript, se una riga inizia con la parola function, 
+il motore si aspetta una dichiarazione normale (con un nome) e 
+darebbe errore di sintassi mettendo () alla fine. 
+Racchiudendola tra parentesi tonde, la trasformi in un'espressione eseguibile al volo.
