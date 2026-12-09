@@ -304,3 +304,36 @@ Perché in JavaScript, se una riga inizia con la parola function,
 il motore si aspetta una dichiarazione normale (con un nome) e 
 darebbe errore di sintassi mettendo () alla fine. 
 Racchiudendola tra parentesi tonde, la trasformi in un'espressione eseguibile al volo.
+
+// calcolatrice.js
+
+// Protagonista unico del file (DEFAULT)
+export default function calcola() {
+  return "Risultato!";
+}
+
+// Funzioni secondarie (NAMED - hanno un nome obbligatorio)
+export function somma(a, b) { return a + b; }
+export function sottrai(a, b) { return a - b; }
+Quando le importi in un altro file:
+
+JavaScript
+// app.js
+
+// 1. Il default si importa SENZA graffe e puoi chiamarlo come vuoi:
+import miaFunzionePrincipale from "./calcolatrice.js";
+
+// 2. I named si importano CON le graffe e DEVI usare il loro nome esatto:
+import { somma, sottrai } from "./calcolatrice.js";
+
+3. Punto di ingresso nell'HTML (type="module")
+Nell'HTML devi collegare un solo file (il punto di ingresso, cioè il file principale che importa gli altri): il browser risolverà automaticamente tutte le dipendenze a cascata.
+
+HTML
+<!-- Include automaticamente defer; non serve elencare gli altri file .js -->
+<script src="two.js" type="module"></script>
+Nota tecnica: Per motivi di sicurezza del browser, i moduli non funzionano aprendo il file HTML con doppio clic (file://), ma richiedono un server locale (es. Live Preview / Live Server su VS Code).
+
+4. ESM vs CommonJS (CJS)
+ESM (import / export): Lo standard moderno supportato direttamente dai browser e sempre più usato anche su Node.js.
+CommonJS (require / module.exports): Il vecchio sistema creato per Node.js; funziona ancora molto lato server, ma i browser non lo capiscono
