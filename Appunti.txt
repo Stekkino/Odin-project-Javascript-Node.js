@@ -339,4 +339,25 @@ ESM (import / export): Lo standard moderno supportato direttamente dai browser e
 CommonJS (require / module.exports): Il vecchio sistema creato per Node.js; funziona ancora molto lato server, ma i browser non lo capiscono
 
 
-npm è un gestore di pacchetti
+npm è un gestore di pacchetti, npm install ...
+Punto di ingresso: : è il file JavaScript principale che avvia l'applicazione e da cui partono le impostazioni degli altri moduli
+Grafo dipendenze: grafo che indica i vari programmi uno dentro l'altro
+Script di modulo in HTML: <script type="module" src="main.js"></script>
+1) Abilita import ed export: il browser legge il file, segue il grafo delle dipendenze e scarica automaticamente carrello.js 
+e utils.js senza che tu debba aggiungerli a mano nell'HTML.
+2) Isolamento (scope): le variabili create dentro main.js restano private di quel modulo e non vanno a sporcare o 
+sovrascrivere variabili globali di altri script.
+3) Caricamento posticipato (defer): il browser scarica il modulo in background e lo esegue solo dopo aver letto tutto l'HTML, 
+così sei sicuro che gli elementi della pagina esistano già quando il tuo JS parte
+
+Il tree shaking è la rimozione del codice morto
+
+src è la cartella dove scriviamo codice, dist è la cartella che distribuisci su github dove c'è il tuo javascript e html 
+collegamento
+
+Il webpack serve per raggruppare tutti i file scritti nel dist, li fonde e li preparara per il browser(dist)
+PER IL PICCOLO LAVORO CHE TI FANNO FARE:
+Hai costruito la "catena di montaggio" del progetto: scrivi codice ordinato e diviso in più file dentro src/, 
+e Webpack lo fonde automaticamente in un unico file pronto per il browser dentro dist/ collegandolo da solo all'HTML. 
+Sembra esagerato per un semplice console.log, ma si fa una volta sola e ti prepara a gestire progetti veri con CSS, 
+immagini e tanti moduli senza impazzire.
