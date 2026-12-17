@@ -337,3 +337,6 @@ Nota tecnica: Per motivi di sicurezza del browser, i moduli non funzionano apren
 4. ESM vs CommonJS (CJS)
 ESM (import / export): Lo standard moderno supportato direttamente dai browser e sempre più usato anche su Node.js.
 CommonJS (require / module.exports): Il vecchio sistema creato per Node.js; funziona ancora molto lato server, ma i browser non lo capiscono
+
+
+npm è un gestore di pacchetti
