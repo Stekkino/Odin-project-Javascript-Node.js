@@ -361,3 +361,5 @@ Hai costruito la "catena di montaggio" del progetto: scrivi codice ordinato e di
 e Webpack lo fonde automaticamente in un unico file pronto per il browser dentro dist/ collegandolo da solo all'HTML. 
 Sembra esagerato per un semplice console.log, ma si fa una volta sola e ti prepara a gestire progetti veri con CSS, 
 immagini e tanti moduli senza impazzire.
+
+source map in modo che eventuali messaggi di errore facciano riferimento a file e righe del nostro codice di sviluppo
