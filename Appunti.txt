@@ -363,3 +363,9 @@ Sembra esagerato per un semplice console.log, ma si fa una volta sola e ti prepa
 immagini e tanti moduli senza impazzire.
 
 source map in modo che eventuali messaggi di errore facciano riferimento a file e righe del nostro codice di sviluppo
+
+HtmlWebpackPlugin: il plugin che genera automaticamente dist/index.html partendo dal tuo template in src/ e ci inietta da solo 
+il tag <script> per il file JS compilato.
+
+webpack-dev-server (npx webpack serve): avvia un server locale che ricarica la pagina in automatico ogni volta che salvi un 
+file in src, senza dover rilanciare npx webpack a mano ogni volta.
