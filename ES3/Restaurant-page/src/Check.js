@@ -1,0 +1,1 @@
+export const check = "Ciao, è una pagina di prova per il progetto Restaurant-page";

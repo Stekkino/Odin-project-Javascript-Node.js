@@ -401,3 +401,20 @@ export default {
 };
 
 5) per avviare il server in locale e vedere le modifiche in tempo reale npx webpack serve
+
+
+Esperimento: ho voluto provare a usare il tasto Ispeziona (DevTools) con un esperimento: se in /src/index.js commento //loadHome(),
+posso superare il commento dal browser e far apparire lo stesso la pagina? La risposta è sì.
+
+-Teoricamente avrei dovuto andare dentro webpack-internal:// → src → index.js (il codice reale eseguito da Webpack), 
+ma grazie alle source map sono riuscito a farlo direttamente da DevTools → Sources → restaurant-page → src → index.js, 
+mettendo un breakpoint su //loadHome();.
+-Ho ricaricato la pagina (F5) per mettere in pausa l'esecuzione.
+-Mentre era in pausa, dalla Console ho chiamato la funzione tramite il nome interno visibile nello Scope di Webpack 
+(_Home_js__WEBPACK_IMPORTED_MODULE_1__.loadHome()). <-'esatto equivalente di scrivere loadHome(), solo "tradotto" nel linguaggio 
+interno di Webpack.
+-Ho premuto F8 per riprendere l'esecuzione e far caricare anche l'immagine.
+
+Questa tecnica può essere usata per il web debugging e nel pentesting frontend ma normalmente nei siti fatti bene non funziona 
+perchè usano richieste nei server e se non hai i permessi non puoi modificare oppure fanno tree shaking cioè il 
+codice commentato/morto viene tolto
