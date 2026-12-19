@@ -369,3 +369,10 @@ il tag <script> per il file JS compilato.
 
 webpack-dev-server (npx webpack serve): avvia un server locale che ricarica la pagina in automatico ogni volta che salvi un 
 file in src, senza dover rilanciare npx webpack a mano ogni volta.
+
+PER INSTALLARE IL Webpack:
+1) npm init -y --init-type=module
+npm install --save-dev webpack webpack-cli webpack-dev-server html-webpack-plugin
+2) mkdir src
+New-Item webpack.config.js, .gitignore, src/index.js, src/index.html
+3) se voglio dentro .gitignore posso mettere node_modules e dist perchè tanto caricarle su github non ha senso visto che sono file pesanti
