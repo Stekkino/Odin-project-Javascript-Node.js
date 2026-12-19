@@ -355,6 +355,7 @@ Il tree shaking è la rimozione del codice morto
 src è la cartella dove scriviamo codice, dist è la cartella che distribuisci su github dove c'è il tuo javascript e html 
 collegamento
 
+Importante:
 Il webpack serve per raggruppare tutti i file scritti nel dist, li fonde e li preparara per il browser(dist)
 PER IL PICCOLO LAVORO CHE TI FANNO FARE:
 Hai costruito la "catena di montaggio" del progetto: scrivi codice ordinato e diviso in più file dentro src/, 
@@ -376,3 +377,27 @@ npm install --save-dev webpack webpack-cli webpack-dev-server html-webpack-plugi
 2) mkdir src
 New-Item webpack.config.js, .gitignore, src/index.js, src/index.html
 3) se voglio dentro .gitignore posso mettere node_modules e dist perchè tanto caricarle su github non ha senso visto che sono file pesanti
+4) per la configurazione di webpack.config è sempre uguale: 
+import path from "node:path";
+import HtmlWebpackPlugin from "html-webpack-plugin";
+
+export default {
+  mode: "development",      <-- oppure questo può cambiare development/production
+  entry: "./src/index.js",
+  output: {
+    filename: "main.js",
+    path: path.resolve(import.meta.dirname, "dist"),
+    clean: true,
+  },
+  devtool: "eval-source-map",
+  devServer: {
+    watchFiles: ["./src/index.html"],
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: "./src/index.html",  <-- Può cambiare solo questo 
+    }),
+  ],
+};
+
+5) per avviare il server in locale e vedere le modifiche in tempo reale npx webpack serve
